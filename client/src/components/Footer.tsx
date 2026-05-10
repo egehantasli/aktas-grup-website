@@ -93,12 +93,12 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-sm text-gray-400">
             <p>&copy; 2026 Aktaş Grup. Tüm hakları saklıdır.</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-6">
-              <a href="#" className="hover:text-white transition-colors">
+              <span>
                 Gizlilik Politikası
-              </a>
-              <a href="#" className="hover:text-white transition-colors">
+              </span>
+              <span>
                 Kullanım Şartları
-              </a>
+              </span>
             </div>
           </div>
         </div>
