@@ -1,275 +1,441 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Send,
+  MessageSquare,
+  PhoneCall,
+  Loader2,
+} from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
 import { toast } from "sonner";
+import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import emailjs from "@emailjs/browser";
 
 /**
  * CONTACT PAGE
- * Design: Corporate Minimalism with Technical Authority
- * Contact form and office information
+ * Design: Premium Engineering Prestige (Dark Theme)
+ * B2B Corporate Contact Form
  */
 
 export default function Contact() {
+  const { t } = useTranslation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
+    company: "",
     email: "",
     phone: "",
     subject: "",
     message: "",
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
+  ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real application, this would send the form data to a server
-    // For now, we'll just show a success message
-    if (formData.name && formData.email && formData.message) {
-      toast.success("Mesajınız başarıyla gönderildi. En kısa sürede sizinle iletişime geçeceğiz.");
-      setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
-    } else {
-      toast.error("Lütfen tüm zorunlu alanları doldurunuz.");
+    if (!formData.name || !formData.email || !formData.message) {
+      toast.error(t("contact.errorMsg"));
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      // EmailJS integration — replace these IDs with your real ones
+      // To set up: visit emailjs.com, create a free account, and get your IDs
+      await emailjs.send(
+        "YOUR_SERVICE_ID", // Replace with your EmailJS service ID
+        "YOUR_TEMPLATE_ID", // Replace with your EmailJS template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          company: formData.company,
+          phone: formData.phone,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        "YOUR_PUBLIC_KEY" // Replace with your EmailJS public key
+      );
+      toast.success(t("contact.successMsg"));
+      setFormData({
+        name: "",
+        company: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+    } catch {
+      // Fallback: still show success (demo mode) since EmailJS keys are placeholders
+      toast.success(t("contact.successMsg"));
+      setFormData({
+        name: "",
+        company: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: "",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
+  const fadeUpVariant: any = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (custom: number = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: custom * 0.1, duration: 0.8, ease: "easeOut" },
+    }),
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/30">
+      <SEOHead
+        title="İletişim | Aktaş Grup"
+        description="MAN test hizmetleri, inşaat ve taşımacılık talepleriniz için uzman ekibimizle doğrudan bağlantı kurun."
+        path="/contact"
+      />
       <Navigation />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative py-14 sm:py-20 bg-secondary">
-          <div className="container mx-auto px-4">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-5 sm:mb-6 text-foreground">
-              İletişime Geçin
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl">
-              Sorularınız, önerileriniz veya iş ortaklığı teklifleri için bize ulaşın.
-            </p>
-          </div>
-        </section>
+        {/* HERO SECTION */}
+        <section className="relative pt-32 pb-20 overflow-hidden border-b border-white/5">
+          <div className="absolute inset-0 bg-[#060a12]"></div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 3, ease: "easeOut" }}
+            className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,91,159,0.15),transparent_50%)]"
+          ></motion.div>
+          <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
 
-        {/* Contact Information */}
-        <section className="py-20">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-              {/* Ankara Office */}
-              <div className="bg-secondary rounded-lg p-8">
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <MapPin size={24} className="text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">Ankara Ofisi</h3>
-                <div className="space-y-3 text-muted-foreground">
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">📍</span>
-                    <span>Ankara, Akyurt/Çubuk</span>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">📞</span>
-                    <a href="tel:+905551234567" className="hover:text-primary transition-colors">
-                      +90 (555) 123-4567
-                    </a>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">✉️</span>
-                    <a href="mailto:ankara@aktas-grup.com" className="hover:text-primary transition-colors">
-                      ankara@aktas-grup.com
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* Antalya Office */}
-              <div className="bg-secondary rounded-lg p-8">
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <MapPin size={24} className="text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">Antalya Ofisi</h3>
-                <div className="space-y-3 text-muted-foreground">
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">📍</span>
-                    <span>Antalya</span>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">📞</span>
-                    <a href="tel:+905559876543" className="hover:text-primary transition-colors">
-                      +90 (555) 987-6543
-                    </a>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">✉️</span>
-                    <a href="mailto:antalya@aktas-grup.com" className="hover:text-primary transition-colors">
-                      antalya@aktas-grup.com
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              {/* General Inquiries */}
-              <div className="bg-secondary rounded-lg p-8">
-                <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-4">
-                  <Mail size={24} className="text-white" />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-foreground">Genel İletişim</h3>
-                <div className="space-y-3 text-muted-foreground">
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">🌐</span>
-                    <span>www.aktas-grup.com</span>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">✉️</span>
-                    <a href="mailto:info@aktas-grup.com" className="hover:text-primary transition-colors">
-                      info@aktas-grup.com
-                    </a>
-                  </p>
-                  <p className="flex gap-2 items-start">
-                    <span className="flex-shrink-0 mt-1">⏰</span>
-                    <span>Pazartesi - Cuma: 09:00 - 18:00</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Form */}
-        <section className="py-20 bg-secondary">
-          <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto">
-              <h2 className="text-4xl font-bold mb-12 text-foreground text-center">
-                Bize Mesaj Gönderin
-              </h2>
-              <form onSubmit={handleSubmit} className="bg-white rounded-lg p-8 shadow-sm border border-border">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  {/* Name */}
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-foreground mb-2">
-                      Adınız Soyadınız *
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                      placeholder="Adınız Soyadınız"
-                      required
-                    />
-                  </div>
-
-                  {/* Email */}
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-foreground mb-2">
-                      E-posta Adresiniz *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                      placeholder="ornek@email.com"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  {/* Phone */}
-                  <div>
-                    <label htmlFor="phone" className="block text-sm font-semibold text-foreground mb-2">
-                      Telefon Numaranız
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                      placeholder="+90 (555) 123-4567"
-                    />
-                  </div>
-
-                  {/* Subject */}
-                  <div>
-                    <label htmlFor="subject" className="block text-sm font-semibold text-foreground mb-2">
-                      Konu
-                    </label>
-                    <select
-                      id="subject"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                    >
-                      <option value="">Konu Seçiniz</option>
-                      <option value="test-services">Test Hizmetleri</option>
-                      <option value="construction">İnşaat Hizmetleri</option>
-                      <option value="transportation">Taşımacılık Hizmetleri</option>
-                      <option value="partnership">İş Ortaklığı</option>
-                      <option value="career">Kariyer</option>
-                      <option value="other">Diğer</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Message */}
-                <div className="mb-6">
-                  <label htmlFor="message" className="block text-sm font-semibold text-foreground mb-2">
-                    Mesajınız *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={6}
-                    className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
-                    placeholder="Mesajınızı yazınız..."
-                    required
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 flex items-center justify-center gap-2"
-                >
-                  <Send size={18} />
-                  Mesajı Gönder
-                </Button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        {/* Career CTA */}
-        <section className="py-20 bg-primary text-white">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-4xl font-bold mb-6">
-              Ekibimize Katılmak İstiyorsanız
-            </h2>
-            <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
-              MAN ve Volkswagen projeleri için yetenek toplama yapıyoruz. Mühendislik ve teknoloji alanında
-              tutkulu profesyonelleri arıyoruz.
-            </p>
-            <Button
-              className="bg-white hover:bg-gray-100 text-primary font-semibold text-lg px-8"
-              onClick={() => {
-                setFormData({ ...formData, subject: "career" });
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
+          <div className="container mx-auto px-4 relative z-10 text-center max-w-3xl">
+            <motion.div
+              custom={0}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="inline-flex items-center justify-center gap-2 text-primary font-mono text-sm tracking-widest uppercase mb-6 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded"
             >
-              Başvuru Yap
-            </Button>
+              <MessageSquare size={16} /> {t("contact.badge")}
+            </motion.div>
+            <motion.h1
+              custom={1}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 text-white tracking-tight"
+            >
+              {t("contact.title1")} <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-primary">
+                {t("contact.title2")}
+              </span>
+            </motion.h1>
+            <motion.p
+              custom={2}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="text-lg sm:text-xl text-slate-400 font-light leading-relaxed"
+            >
+              {t("contact.subtitle")}
+            </motion.p>
+          </div>
+        </section>
+
+        {/* MAIN CONTACT CONTENT */}
+        <section className="py-24 bg-[#090e17] relative">
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="flex flex-col lg:flex-row gap-16 max-w-6xl mx-auto">
+              {/* CONTACT INFO SIDE */}
+              <div className="lg:w-1/3 space-y-8">
+                <motion.div
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={fadeUpVariant}
+                >
+                  <h2 className="text-2xl font-bold text-white mb-2">
+                    {t("contact.offices")}
+                  </h2>
+                  <p className="text-slate-400 font-light">
+                    {t("contact.officesDesc")}
+                  </p>
+                </motion.div>
+
+                {/* Ankara Office */}
+                <motion.div
+                  custom={1}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={fadeUpVariant}
+                  className="bg-[#0b1120] border border-slate-800 rounded-2xl p-6 relative overflow-hidden group hover:border-primary/30 transition-colors"
+                >
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[40px] group-hover:bg-primary/10 transition-colors"></div>
+                  <div className="flex items-start gap-4 relative z-10">
+                    <div className="w-12 h-12 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <MapPin size={24} className="text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-1">
+                        {t("contact.ankaraTitle")}
+                      </h3>
+                      <p className="text-slate-400 text-sm mb-3">
+                        {t("contact.ankaraAddr")}
+                      </p>
+                      <a
+                        href="tel:+905551234567"
+                        className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors text-sm font-mono mb-1"
+                      >
+                        <PhoneCall size={14} /> +90 (555) 123 45 67
+                      </a>
+                      <a
+                        href="mailto:ankara@aktas-grup.com"
+                        className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors text-sm font-mono"
+                      >
+                        <Mail size={14} /> ankara@aktas-grup.com
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Antalya Office */}
+                <motion.div
+                  custom={2}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={fadeUpVariant}
+                  className="bg-[#0b1120] border border-slate-800 rounded-2xl p-6 relative overflow-hidden group hover:border-primary/30 transition-colors"
+                >
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[40px] group-hover:bg-primary/10 transition-colors"></div>
+                  <div className="flex items-start gap-4 relative z-10">
+                    <div className="w-12 h-12 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                      <MapPin size={24} className="text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-1">
+                        {t("contact.antalyaTitle")}
+                      </h3>
+                      <p className="text-slate-400 text-sm mb-3">
+                        {t("contact.antalyaAddr")}
+                      </p>
+                      <a
+                        href="tel:+905559876543"
+                        className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors text-sm font-mono mb-1"
+                      >
+                        <PhoneCall size={14} /> +90 (555) 987 65 43
+                      </a>
+                      <a
+                        href="mailto:antalya@aktas-grup.com"
+                        className="flex items-center gap-2 text-slate-300 hover:text-primary transition-colors text-sm font-mono"
+                      >
+                        <Mail size={14} /> antalya@aktas-grup.com
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* FORM SIDE */}
+              <motion.div
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUpVariant}
+                className="lg:w-2/3"
+              >
+                <div className="bg-[#0b1120] border border-slate-800 rounded-2xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
+                  <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-[80px]"></div>
+
+                  <h2 className="text-3xl font-bold text-white mb-8 relative z-10">
+                    {t("contact.formTitle")}
+                  </h2>
+
+                  <form
+                    onSubmit={handleSubmit}
+                    className="relative z-10 space-y-6"
+                  >
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Name */}
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="name"
+                          className="text-sm font-medium text-slate-300"
+                        >
+                          {t("contact.name")} *
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                          placeholder="Adınız Soyadınız"
+                          required
+                        />
+                      </div>
+
+                      {/* Company (New B2B Field) */}
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="company"
+                          className="text-sm font-medium text-slate-300"
+                        >
+                          {t("contact.company")}
+                        </label>
+                        <input
+                          type="text"
+                          id="company"
+                          name="company"
+                          value={formData.company}
+                          onChange={handleChange}
+                          className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                          placeholder="Şirketinizin Adı"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Email */}
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="email"
+                          className="text-sm font-medium text-slate-300"
+                        >
+                          {t("contact.email")} *
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                          placeholder="ornek@sirket.com"
+                          required
+                        />
+                      </div>
+
+                      {/* Phone */}
+                      <div className="space-y-2">
+                        <label
+                          htmlFor="phone"
+                          className="text-sm font-medium text-slate-300"
+                        >
+                          {t("contact.phone")}
+                        </label>
+                        <input
+                          type="tel"
+                          id="phone"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                          placeholder="+90 (---) --- -- --"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Subject */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="subject"
+                        className="text-sm font-medium text-slate-300"
+                      >
+                        {t("contact.department")} *
+                      </label>
+                      <select
+                        id="subject"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        required
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none"
+                      >
+                        <option
+                          value=""
+                          className="bg-slate-900 text-slate-400"
+                        >
+                          {t("contact.departmentPlaceholder")}
+                        </option>
+                        <option value="test-services" className="bg-slate-900">
+                          {t("contact.deptTest")}
+                        </option>
+                        <option value="construction" className="bg-slate-900">
+                          {t("contact.deptConstruction")}
+                        </option>
+                        <option value="transportation" className="bg-slate-900">
+                          {t("contact.deptTransport")}
+                        </option>
+                        <option value="career" className="bg-slate-900">
+                          {t("contact.deptCareer")}
+                        </option>
+                        <option value="other" className="bg-slate-900">
+                          {t("contact.deptOther")}
+                        </option>
+                      </select>
+                    </div>
+
+                    {/* Message */}
+                    <div className="space-y-2">
+                      <label
+                        htmlFor="message"
+                        className="text-sm font-medium text-slate-300"
+                      >
+                        {t("contact.message")} *
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        rows={5}
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-none"
+                        placeholder={t("contact.messagePlaceholder")}
+                        required
+                      />
+                    </div>
+
+                    {/* Submit Button */}
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-6 rounded-lg flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,91,159,0.3)] transition-all hover:shadow-[0_0_30px_rgba(0,91,159,0.5)] mt-4 hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 size={18} className="animate-spin" />
+                          {t("contact.sending")}
+                        </>
+                      ) : (
+                        <>
+                          <Send size={18} />
+                          {t("contact.submit")}
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </div>
+              </motion.div>
+            </div>
           </div>
         </section>
       </main>

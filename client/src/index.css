@@ -49,17 +49,17 @@
   --primary-foreground: #ffffff;
   --sidebar-primary: #2d5a8c;
   --sidebar-primary-foreground: #ffffff;
-  
+
   /* Chart colors - navy blue accents */
   --chart-1: #1e3a8a;
   --chart-2: #2d5a8c;
   --chart-3: #3b6ba8;
   --chart-4: #4a7bc4;
   --chart-5: #5a8bd0;
-  
+
   /* Spacing and radius */
   --radius: 0.5rem;
-  
+
   /* Light theme - white and light gray */
   --background: #ffffff;
   --foreground: #1f2937;
@@ -67,28 +67,28 @@
   --card-foreground: #1f2937;
   --popover: #ffffff;
   --popover-foreground: #1f2937;
-  
+
   /* Secondary - light gray accents */
   --secondary: #f5f5f5;
   --secondary-foreground: #374151;
-  
+
   /* Muted - subtle gray for disabled/secondary text */
   --muted: #e5e7eb;
   --muted-foreground: #6b7280;
-  
+
   /* Accent - navy blue for highlights */
   --accent: #1e3a8a;
   --accent-foreground: #ffffff;
-  
+
   /* Destructive - red for errors */
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  
+
   /* Borders and inputs */
   --border: #e5e7eb;
   --input: #f3f4f6;
   --ring: #1e3a8a;
-  
+
   /* Sidebar */
   --sidebar: #ffffff;
   --sidebar-foreground: #1f2937;
@@ -99,93 +99,122 @@
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  /* Aktaş Grup Premium Engineering Dark Theme */
+  --background: #090e17; /* Very deep navy/slate */
+  --foreground: #f8fafc; /* Crisp white */
+  --card: #111827; /* Slightly lighter navy for cards */
+  --card-foreground: #f8fafc;
+  --popover: #111827;
+  --popover-foreground: #f8fafc;
+
+  /* MAN Blue Accent */
+  --primary: #005b9f; /* MAN corporate blue approximate */
+  --primary-foreground: #ffffff;
+
+  --secondary: #1e293b; /* Slate 800 */
+  --secondary-foreground: #f1f5f9;
+
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8; /* Slate 400 */
+
+  --accent: #1e40af; /* Blue 800 */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #334155; /* Slate 700 */
+  --input: #1e293b;
+  --ring: #3b82f6; /* Blue 500 */
+
+  --chart-1: #3b82f6;
+  --chart-2: #60a5fa;
+  --chart-3: #2563eb;
+  --chart-4: #1d4ed8;
+  --chart-5: #1e40af;
+
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: #3b82f6;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  
+
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
   }
-  
+
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-weight: 400;
   }
-  
+
   /* Typography: Poppins for headings, Inter for body */
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family:
+      "Poppins",
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
   }
-  
+
   h1 {
     font-size: 3rem;
   }
-  
+
   h2 {
     font-size: 2.25rem;
   }
-  
+
   h3 {
     font-size: 1.5rem;
   }
-  
+
   h4 {
     font-size: 1.25rem;
   }
-  
+
   /* Body text */
   p {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family:
+      "Inter",
+      system-ui,
+      -apple-system,
+      sans-serif;
     font-weight: 400;
     line-height: 1.6;
   }
-  
+
   /* Links */
   a {
     color: var(--primary);
     text-decoration: none;
     transition: color 300ms ease;
   }
-  
+
   a:hover {
     color: var(--primary);
     opacity: 0.8;

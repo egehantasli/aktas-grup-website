@@ -1,266 +1,436 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle, Building2 } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  HardHat,
+  ShieldCheck,
+  Hammer,
+} from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import SEOHead from "@/components/SEOHead";
+import { motion } from "framer-motion";
 
 /**
  * CONSTRUCTION SERVICES PAGE
- * Design: Corporate Minimalism with Technical Authority
+ * Design: Premium Engineering Prestige (Dark Theme)
  * Information about construction and building solutions
  */
 
 export default function Construction() {
+  const fadeUpVariant: any = {
+    hidden: { opacity: 0, y: 30 },
+    visible: (custom: number = 0) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: custom * 0.1, duration: 0.8, ease: "easeOut" },
+    }),
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/30">
+      <SEOHead
+        title="İnşaat ve Taahhüt Çözümleri | Aktaş Grup"
+        description="Antalya merkezli endüstriyel ve ticari yapı projeleri. ISO 9001 kalite yönetimi ve sıfır iş kazası hedefiyle çalışan mühendislik ekibi."
+        path="/construction"
+      />
       <Navigation />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative py-14 sm:py-20 bg-secondary">
-          <div className="container mx-auto px-4">
-            <h1 className="text-4xl sm:text-5xl font-bold mb-5 sm:mb-6 text-foreground">
-              İnşaat Hizmetleri
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl">
-              Antalya merkezli, modern yapı çözümleri ve İSG odaklı inşaat projelerimizle sektörde güvenilir
-              bir ortak olarak hizmet vermekteyiz.
-            </p>
+        {/* HERO SECTION */}
+        <section className="relative pt-32 pb-20 overflow-hidden border-b border-white/5">
+          <div className="absolute inset-0 bg-[#060a12]"></div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 2 }}
+            className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:48px_48px]"
+          ></motion.div>
+          <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent"></div>
+
+          <div className="container mx-auto px-4 relative z-10">
+            <motion.div
+              custom={0}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="inline-flex items-center gap-2 text-primary font-mono text-sm tracking-widest uppercase mb-6 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded"
+            >
+              <Building2 size={16} /> ENDÜSTRİYEL_VE_TİCARİ_YAPILAR
+            </motion.div>
+            <motion.h1
+              custom={1}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 text-white tracking-tight"
+            >
+              İnşaat ve Taahhüt <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-slate-300 to-slate-500">
+                Çözümleri
+              </span>
+            </motion.h1>
+            <motion.p
+              custom={2}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUpVariant}
+              className="text-lg sm:text-xl text-slate-400 max-w-2xl font-light leading-relaxed"
+            >
+              Antalya merkezli, yüksek mühendislik standartlarına ve katı İSG
+              kurallarına tabi kontrollü yapı projeleri.
+            </motion.p>
           </div>
         </section>
 
-        {/* Services Overview */}
-        <section className="py-20">
+        {/* SERVICES OVERVIEW */}
+        <section className="py-24 bg-[#090e17] border-b border-white/5">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto mb-16">
-              <h2 className="text-4xl font-bold mb-6 text-foreground">
-                Modern Yapı Çözümleri
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={fadeUpVariant}
+              className="max-w-3xl mx-auto text-center mb-16"
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
+                Mühendislik Temelli Yapı Çözümleri
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Aktaş Grup'un inşaat bölümü, Antalya'da uzun yıllara dayanan tecrübesi ile modern, güvenli ve
-                kaliteli yapı çözümleri sunmaktadır. İş Sağlığı ve Güvenliği (İSG) standartlarına uygun olarak
-                gerçekleştirilen projelerimiz, müşteri memnuniyeti ve kaliteyi ön planda tutmaktadır.
+              <p className="text-lg text-slate-400 leading-relaxed font-light">
+                İnşaat bölümümüz, uzun yıllara dayanan saha tecrübesini modern
+                mühendislik disipliniyle birleştirir. Sıfır hata ve maksimum iş
+                güvenliği prensibiyle projeleri zamanında ve bütçesinde teslim
+                ediyoruz.
               </p>
-            </div>
+            </motion.div>
 
-            {/* Service Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Commercial Buildings */}
-              <div className="bg-secondary rounded-lg p-8 hover:shadow-lg transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-foreground">
+              <motion.div
+                custom={0}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUpVariant}
+                className="bg-[#0b1120] border border-slate-800 rounded-2xl p-8 hover:border-primary/30 transition-colors group"
+              >
+                <div className="w-14 h-14 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Building2 size={28} className="text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-primary transition-colors">
                   Ticari Yapılar
                 </h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Modern ofis binaları, ticari merkezler ve endüstriyel tesislerin tasarım ve inşasında
-                  uzmanlaşmış ekibimiz, en yüksek standartları sağlamaktadır.
+                <p className="text-slate-400 mb-6 leading-relaxed font-light">
+                  Modern ofis binaları, ticari merkezler ve endüstriyel
+                  tesislerin yüksek teknoloji standartlarında inşası.
                 </p>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Proje yönetimi ve danışmanlık</span>
+                <ul className="space-y-3">
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Proje yönetimi ve teknik danışmanlık
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Yapısal tasarım ve mühendislik</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Yapısal tasarım ve statik analiz
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">İnşaat ve tamamlama işleri</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Akıllı bina (BMS) entegrasyonu
+                    </span>
                   </li>
                 </ul>
-              </div>
+              </motion.div>
 
               {/* Residential Projects */}
-              <div className="bg-secondary rounded-lg p-8 hover:shadow-lg transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-foreground">
+              <motion.div
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUpVariant}
+                className="bg-[#0b1120] border border-slate-800 rounded-2xl p-8 hover:border-primary/30 transition-colors group"
+              >
+                <div className="w-14 h-14 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <HardHat size={28} className="text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-primary transition-colors">
                   Konut Projeleri
                 </h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Yaşam kalitesini ön planda tutarak tasarlanan konut projelerimiz, modern mimariye ve
-                  fonksiyonelliğe uygun çözümler sunmaktadır.
+                <p className="text-slate-400 mb-6 leading-relaxed font-light">
+                  Yaşam kalitesini optimize eden, deprem yönetmeliklerine %100
+                  uyumlu, enerji verimliliği yüksek yaşam alanları.
                 </p>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Apartman ve villa inşaatı</span>
+                <ul className="space-y-3">
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Premium apartman ve villa inşaatı
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Peyzaj ve dış mekan tasarımı</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Zemin etüdü ve güçlendirme
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Kalite kontrol ve denetim</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Katı kalite kontrol protokolleri
+                    </span>
                   </li>
                 </ul>
-              </div>
+              </motion.div>
 
               {/* Infrastructure */}
-              <div className="bg-secondary rounded-lg p-8 hover:shadow-lg transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-foreground">
+              <motion.div
+                custom={0}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUpVariant}
+                className="bg-[#0b1120] border border-slate-800 rounded-2xl p-8 hover:border-primary/30 transition-colors group"
+              >
+                <div className="w-14 h-14 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <ShieldCheck size={28} className="text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-primary transition-colors">
                   Altyapı Projeleri
                 </h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Su, elektrik, doğalgaz ve harita mühendisliği alanlarında altyapı projelerinin tasarım
-                  ve inşasında deneyimli ekibimiz bulunmaktadır.
+                <p className="text-slate-400 mb-6 leading-relaxed font-light">
+                  Dayanıklı ve sürdürülebilir şehir şebekeleri, harita
+                  mühendisliği ve endüstriyel altyapı kurulumları.
                 </p>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Su ve kanalizasyon sistemleri</span>
+                <ul className="space-y-3">
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Su, gaz ve kanalizasyon hatları
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Elektrik ve telekomünikasyon</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Elektrik ve fiber optik telekomünikasyon
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Yol ve ulaştırma altyapısı</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Yol, asfalt ve saha betonlaması
+                    </span>
                   </li>
                 </ul>
-              </div>
+              </motion.div>
 
-              {/* Renovation & Restoration */}
-              <div className="bg-secondary rounded-lg p-8 hover:shadow-lg transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-foreground">
+              {/* Renovation */}
+              <motion.div
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUpVariant}
+                className="bg-[#0b1120] border border-slate-800 rounded-2xl p-8 hover:border-primary/30 transition-colors group"
+              >
+                <div className="w-14 h-14 bg-slate-900 border border-slate-700 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Hammer size={28} className="text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-primary transition-colors">
                   Renovasyon & Restorasyon
                 </h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  Mevcut yapıların modernizasyonu ve restorasyon işlerinde, orijinal mimarinin korunması
-                  ile modern standartların sağlanması arasında denge kurmaktayız.
+                <p className="text-slate-400 mb-6 leading-relaxed font-light">
+                  Mevcut yapıların sismik güçlendirmesi, modernizasyonu ve
+                  tarihi dokuyu koruyan restorasyon işlemleri.
                 </p>
-                <ul className="space-y-2 mb-6">
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Yapı denetim ve analiz</span>
+                <ul className="space-y-3">
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Yapısal durum analizi ve raporlama
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Seismic güçlendirme</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Karbon fiber vb. sismik güçlendirme
+                    </span>
                   </li>
-                  <li className="flex gap-2 items-start">
-                    <CheckCircle size={18} className="text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">Enerji verimliliği iyileştirmeleri</span>
+                  <li className="flex gap-3 items-start">
+                    <CheckCircle2
+                      size={18}
+                      className="text-primary shrink-0 mt-0.5"
+                    />
+                    <span className="text-slate-300 text-sm">
+                      Enerji verimliliği (Yalıtım) iyileştirmeleri
+                    </span>
                   </li>
                 </ul>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Safety & Quality */}
-        <section className="py-20 bg-secondary">
-          <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-bold mb-12 text-foreground text-center">
+        {/* METRICS & DISCIPLINE */}
+        <section className="py-20 bg-background border-b border-white/5 relative overflow-hidden">
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUpVariant}
+              className="text-3xl md:text-5xl font-bold mb-12 text-white text-center"
+            >
               İSG ve Kalite Standartları
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-white rounded-lg p-8 border border-border">
-                <h3 className="text-xl font-bold mb-4 text-foreground">
-                  İş Sağlığı ve Güvenliği
+            </motion.h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <motion.div
+                custom={0}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUpVariant}
+                className="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-xl p-8"
+              >
+                <div className="text-4xl font-light text-white mb-2">
+                  0<span className="text-primary font-bold ml-1">%</span>
+                </div>
+                <h3 className="text-lg font-bold mb-3 text-white">
+                  İş Kazası Toleransı
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Tüm projelerimizde İSG standartlarına uyum sağlanmaktadır. Çalışan ve site güvenliği
-                  en yüksek önceliğimizdir.
+                <p className="text-slate-400 text-sm leading-relaxed font-light">
+                  Tüm şantiyelerimizde sıfır kaza hedefiyle çalışır, personel
+                  eğitimlerini periyodik olarak yineler ve sıkı saha denetimleri
+                  yaparız.
                 </p>
-              </div>
-              <div className="bg-white rounded-lg p-8 border border-border">
-                <h3 className="text-xl font-bold mb-4 text-foreground">
+              </motion.div>
+              <motion.div
+                custom={1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUpVariant}
+                className="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-xl p-8 border-t-2 border-t-primary"
+              >
+                <div className="text-4xl font-light text-white mb-2">
+                  ISO
+                  <span className="text-primary font-bold ml-2 text-2xl">
+                    9001
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold mb-3 text-white">
                   Kalite Yönetimi
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  ISO 9001 standartlarına uygun kalite yönetim sistemi ile tüm projelerimiz
-                  kontrol altında tutulmaktadır.
+                <p className="text-slate-400 text-sm leading-relaxed font-light">
+                  Uluslararası kalite yönetim sistemlerine entegre süreç
+                  yönetimi. Her dökülen beton, her bağlanan demir standartlara
+                  tabidir.
                 </p>
-              </div>
-              <div className="bg-white rounded-lg p-8 border border-border">
-                <h3 className="text-xl font-bold mb-4 text-foreground">
-                  Çevre Sorumluluğu
+              </motion.div>
+              <motion.div
+                custom={2}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUpVariant}
+                className="bg-slate-900/50 backdrop-blur-md border border-slate-800 rounded-xl p-8"
+              >
+                <div className="text-4xl font-light text-white mb-2">
+                  100<span className="text-primary font-bold ml-1">%</span>
+                </div>
+                <h3 className="text-lg font-bold mb-3 text-white">
+                  Zamanında Teslim
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Çevre dostu inşaat uygulamaları ve atık yönetimi ile sürdürülebilir projeler
-                  gerçekleştirmekteyiz.
+                <p className="text-slate-400 text-sm leading-relaxed font-light">
+                  Mühendislik tabanlı proje takvimlendirmesi sayesinde sapmaları
+                  öngörür ve taahhüt ettiğimiz tarihte anahtar teslim yaparız.
                 </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Why Choose Us */}
-        <section className="py-20">
-          <div className="container mx-auto px-4">
-            <h2 className="text-4xl font-bold mb-12 text-foreground text-center">
-              Neden Bizi Seçmelisiniz?
-            </h2>
-            <div className="max-w-3xl mx-auto">
-              <div className="space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                    <CheckCircle size={24} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">Deneyim ve Uzmanlık</h3>
-                    <p className="text-muted-foreground">
-                      Antalya'da uzun yıllara dayanan inşaat tecrübesi ile binlerce başarılı proje tamamlamıştır.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                    <CheckCircle size={24} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">Kalite Taahhüdü</h3>
-                    <p className="text-muted-foreground">
-                      Her projede en yüksek kalite standartlarını sağlamak için titiz denetim yapılmaktadır.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                    <CheckCircle size={24} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">Zamanında Teslim</h3>
-                    <p className="text-muted-foreground">
-                      Proje yönetimi ve planlama ile belirlenen zaman çerçevesinde teslim sağlanmaktadır.
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                    <CheckCircle size={24} className="text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground mb-2">Müşteri Memnuniyeti</h3>
-                    <p className="text-muted-foreground">
-                      Müşteri ihtiyaçlarını anlamak ve beklentileri aşmak bizim temel hedefimizdir.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 bg-primary text-white">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-4xl font-bold mb-6">
-              İnşaat Projeniz İçin Teklif Alın
-            </h2>
-            <p className="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
-              Antalya'da modern, güvenli ve kaliteli inşaat çözümleri için bize başvurun.
-            </p>
-            <Link href="/contact">
-              <Button
-                size="lg"
-                className="bg-white hover:bg-gray-100 text-primary font-semibold text-lg px-8"
-              >
-                İletişime Geçin
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-            </Link>
+        <section className="py-24 bg-primary/10 border-t border-primary/20 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,91,159,0.15),transparent_70%)]"></div>
+          <div className="container mx-auto px-4 text-center relative z-10">
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUpVariant}
+              className="text-3xl md:text-5xl font-bold mb-6 text-white tracking-tight"
+            >
+              Projenizi Birlikte İnşa Edelim
+            </motion.h2>
+            <motion.p
+              custom={1}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUpVariant}
+              className="text-xl mb-10 text-slate-300 max-w-2xl mx-auto font-light"
+            >
+              Endüstriyel tesisiniz, ticari kompleksiniz veya konut projeniz
+              için teknik ekibimizle görüşün.
+            </motion.p>
+            <motion.div
+              custom={2}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUpVariant}
+            >
+              <Link href="/contact">
+                <Button
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90 text-white font-bold text-lg px-10 py-6 rounded-md shadow-[0_0_40px_rgba(0,91,159,0.4)] transition-transform hover:scale-105"
+                >
+                  Keşif ve Teklif İste
+                  <ArrowRight className="ml-2" size={20} />
+                </Button>
+              </Link>
+            </motion.div>
           </div>
         </section>
       </main>
