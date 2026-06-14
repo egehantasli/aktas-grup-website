@@ -183,6 +183,74 @@ export default function Home() {
           </div>
         </section>
 
+        {/* FIELD OPERATIONS VISUAL */}
+        <section className="py-20 bg-[#060a12] border-b border-white/5 relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,91,159,0.12),transparent_45%)]"></div>
+          <div className="container mx-auto px-4 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeUpVariant}
+                className="lg:col-span-4"
+              >
+                <div className="inline-flex items-center gap-2 text-primary font-medium tracking-widest text-sm uppercase mb-4">
+                  <Truck size={16} /> Saha Operasyonları
+                </div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-5 text-white leading-tight">
+                  Saha koşullarına uygun test operasyonları
+                </h2>
+                <p className="text-slate-400 text-lg leading-relaxed font-light">
+                  Farklı araç tipleri ve operasyon senaryoları için kontrollü,
+                  takip edilebilir ve ölçülebilir test süreçleri yürütüyoruz.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={fadeVariant}
+                className="lg:col-span-8"
+              >
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 shadow-2xl shadow-black/30">
+                  <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-xl shadow-black/25">
+                    <img
+                      src="/assets/images/man/test-field-stage.jpeg"
+                      alt="Stage 7 test sahası operasyonu"
+                      className="h-72 w-full object-cover md:h-80"
+                    />
+                  </div>
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-lg shadow-black/20">
+                      <img
+                        src="/assets/images/man/home-field-1.jpg"
+                        alt="Yol koşullarında MAN test aracı"
+                        className="h-36 w-full object-cover"
+                      />
+                    </div>
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-lg shadow-black/20">
+                      <img
+                        src="/assets/images/man/home-field-2.jpg"
+                        alt="MAN yolcu taşıma aracı"
+                        className="h-36 w-full object-cover"
+                      />
+                    </div>
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-slate-900 shadow-lg shadow-black/20">
+                      <img
+                        src="/assets/images/man/home-field-3.jpg"
+                        alt="Zorlu saha koşullarında MAN test aracı"
+                        className="h-36 w-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* ENGINEERING DASHBOARD - DATA METRICS */}
         <section className="py-24 bg-background relative overflow-hidden">
           <div className="container mx-auto px-4 relative z-10">

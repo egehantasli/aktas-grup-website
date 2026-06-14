@@ -290,6 +290,79 @@ export default function TestServices() {
           </div>
         </section>
 
+        {/* TEST VEHICLES */}
+        <section className="py-24 bg-[#060a12] border-t border-white/5">
+          <div className="container mx-auto px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={fadeUpVariant}
+              className="max-w-3xl mb-12"
+            >
+              <div className="inline-flex items-center gap-2 text-primary font-mono text-sm tracking-widest uppercase mb-4 bg-primary/10 border border-primary/20 px-3 py-1.5 rounded">
+                <Gauge size={16} /> MAN_FİLOSU
+              </div>
+              <h2 className="text-3xl md:text-5xl font-bold mb-5 tracking-tight">
+                Test Araçlarımız
+              </h2>
+              <p className="text-lg text-slate-400 leading-relaxed">
+                MAN TGM, MAN TGS ve MAN TGX araçlarıyla saha koşullarına uygun,
+                kontrollü ve ölçülebilir test süreçleri yürütüyoruz.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  name: "MAN TGM",
+                  image: "/assets/images/man/man-tgm.jpeg",
+                  description:
+                    "Dağıtım, şehir içi operasyon ve orta segment test süreçleri için dengeli platform.",
+                },
+                {
+                  name: "MAN TGS",
+                  image: "/assets/images/man/man-tgs.jpeg",
+                  description:
+                    "Ağır hizmet, dayanıklılık ve zorlu saha koşullarına yönelik test çalışmaları için güçlü çözüm.",
+                },
+                {
+                  name: "MAN TGX",
+                  image: "/assets/images/man/man-tgx.jpg",
+                  description:
+                    "Uzun yol, performans ve yüksek verimlilik odaklı test senaryoları için ideal araç.",
+                },
+              ].map((vehicle, idx) => (
+                <motion.article
+                  key={vehicle.name}
+                  custom={idx}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-50px" }}
+                  variants={fadeUpVariant}
+                  className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.04] shadow-xl shadow-black/20 transition-all hover:border-primary/30 hover:bg-white/[0.06]"
+                >
+                  <div className="aspect-video overflow-hidden bg-slate-900">
+                    <img
+                      src={vehicle.image}
+                      alt={vehicle.name}
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <h3 className="mb-3 text-2xl font-bold tracking-tight text-white">
+                      {vehicle.name}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-400">
+                      {vehicle.description}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* DETAILED SERVICES - TECH CARDS */}
         <section className="py-24 bg-[#060a12] border-t border-white/5">
           <div className="container mx-auto px-4">

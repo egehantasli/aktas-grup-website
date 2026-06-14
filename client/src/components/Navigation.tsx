@@ -5,7 +5,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
-import ThemeToggle from "./ThemeToggle";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -77,7 +76,6 @@ export default function Navigation() {
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-2">
           <LanguageSwitcher />
-          <ThemeToggle />
           <Link href="/contact">
             <Button
               size="sm"
@@ -91,7 +89,6 @@ export default function Navigation() {
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center gap-2">
           <LanguageSwitcher />
-          <ThemeToggle />
           <button
             className="p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
             onClick={() => setIsOpen(!isOpen)}
